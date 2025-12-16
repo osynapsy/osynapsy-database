@@ -1,6 +1,6 @@
 {
     "name": "osynapsy/osynapsy-database",
-    "version": "0.7.2",
+    "version": "2.0",
     "homepage": "http://www.osynapsy.net/database",
     "type": "library",
     "description": "Osynapsy database",
@@ -14,8 +14,10 @@
         }
     ],
     "require": {
-        "php" : ">=7.2.0",
-        "ext-pdo": "*"
+        "php" : ">=7.2.0",        
+        "ext-pdo": "*",
+        "osynapsy/sql": "^1.0",
+        "osynapsy/active-record": "^1.0"
     },
     "autoload" : {
         "psr-4": {
