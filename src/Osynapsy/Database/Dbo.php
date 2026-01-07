@@ -277,4 +277,9 @@ class Dbo implements DboInterface
     {
         $this->connection->rollback();
     }
+
+    public function connection()
+    {
+        return $this->connection;
+    }
 }
