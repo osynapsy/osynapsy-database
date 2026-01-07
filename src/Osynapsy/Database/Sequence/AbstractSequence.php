@@ -19,7 +19,7 @@ use Osynapsy\Database\DboInterface;
  */
 abstract class AbstractSequence
 {
-    protected $dbo;
+    protected $dbo;    
     protected ?int $current = null;
 
     public function __construct(?DboInterface $dbo = null)
@@ -36,8 +36,8 @@ abstract class AbstractSequence
         $this->current = $this->dbo->findOne(
             "SELECT {$this->field()}
              FROM {$this->table()}
-             WHERE name = :name",
-            ['name' => $this->name()]
+             WHERE {$this->fieldId()} = :sequenceId",
+            ['sequenceId' => $this->name()]
         );
 
         return $this->current;
@@ -58,12 +58,11 @@ abstract class AbstractSequence
     // --- core atomico ---
     protected function increment(int $step): void
     {
-        $op = $step > 0 ? '+' : '-';
-
+        $op = $step > 0 ? '+' : '-';        
         $this->dbo->execute(
             "UPDATE {$this->table()}
              SET {$this->field()} = {$this->field()} {$op} :step
-             WHERE name = :name",
+             WHERE {$this->fieldId()} = :name",
             ['step' => abs($step),'name' => $this->name()]
         );
         // invalido cache locale
@@ -74,7 +73,8 @@ abstract class AbstractSequence
     abstract protected function table(): string;
 
     abstract protected function field(): string;
+
+    abstract protected function fieldId() : string;
     
     abstract protected function name(): string;
 }
-
