@@ -70,7 +70,7 @@ class Dbo implements DboInterface
     public function execute($command, array $parameters = [])
     {
         if (empty($parameters)) {
-            return $this->connection::exec($command);
+            return $this->connection->exec($command);
         }
         $statement = $this->connection->prepare($command);
         return $statement->execute($parameters);
